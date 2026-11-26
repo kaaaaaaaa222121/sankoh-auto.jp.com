@@ -1,637 +1,1641 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>三興オート株式会社｜京都市上京区のカーライフサポート</title>
-  <meta name="description" content="三興オート株式会社は京都市上京区の自動車整備・車検・車両販売・リース・カッティング・保険代理店です。店舗移転のお知らせとサービス内容をご案内します。">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三興オート株式会社｜京都市上京区の車検・整備・自動車販売</title>
+<meta name="description" content="京都市上京区の三興オート株式会社。1965年設立。車検・整備、車両販売、カーリース、自動車保険、カッティング施工まで幅広く対応します。">
+<link rel="canonical" href="https://sankou-auto.pages.dev/">
 
-  <style>
-    * {
-      box-sizing: border-box;
+<style>
+:root {
+    --red: #c9182b;
+    --black: #101114;
+    --silver: #bfc3ca;
+    --white: #ffffff;
+    --gray: #f2f3f5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    margin: 0;
+    color: #22252a;
+    background: var(--gray);
+    font-family: "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+    line-height: 1.9;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+/* ヘッダー */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(16,17,20,.98);
+    color: white;
+    border-bottom: 3px solid var(--red);
+}
+
+.header-inner {
+    max-width: 1500px;
+    margin: auto;
+    padding: 16px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: .06em;
+}
+
+.logo small {
+    display: block;
+    font-size: 10px;
+    color: var(--silver);
+    letter-spacing: .25em;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+nav a {
+    font-size: 13px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #ff5363;
+}
+
+.menu-button {
+    display: none;
+    color: white;
+    background: transparent;
+    border: 1px solid #777;
+    padding: 5px 12px;
+}
+
+/* メインビジュアル */
+
+.hero {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    color: white;
+    padding: 100px 8%;
+    background:
+        linear-gradient(90deg, rgba(0,0,0,.88), rgba(0,0,0,.28)),
+        url("store.jpg") center/cover no-repeat,
+        #16181c;
+}
+
+.hero-inner {
+    max-width: 850px;
+}
+
+.hero-label {
+    color: #e6e6e6;
+    font-size: 13px;
+    letter-spacing: .3em;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5.5vw, 78px);
+    line-height: 1.35;
+    margin: 22px 0;
+    letter-spacing: .04em;
+}
+
+.hero h1 span {
+    color: #ff4354;
+}
+
+.hero p {
+    max-width: 650px;
+    font-size: 17px;
+    color: #e0e0e0;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 30px;
+    font-weight: bold;
+    border: 1px solid transparent;
+    transition: .3s;
+}
+
+.btn-red {
+    background: var(--red);
+    color: white;
+}
+
+.btn-red:hover {
+    background: #a41020;
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    color: white;
+    border-color: white;
+}
+
+.btn-outline:hover {
+    background: white;
+    color: black;
+}
+
+/* 共通セクション */
+
+section {
+    padding: 85px 7%;
+}
+
+.container {
+    max-width: 1250px;
+    margin: auto;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title .en {
+    display: block;
+    color: var(--red);
+    font-size: clamp(28px, 4vw, 45px);
+    font-weight: 900;
+    letter-spacing: .12em;
+    line-height: 1.3;
+}
+
+.section-title h2 {
+    margin: 12px 0;
+    font-size: 26px;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 50px;
+    height: 3px;
+    background: var(--red);
+    margin: 20px auto;
+}
+
+.section-title p {
+    color: #777;
+}
+
+.white-section {
+    background: white;
+}
+
+.dark-section {
+    background: var(--black);
+    color: white;
+}
+
+.dark-section .section-title p {
+    color: #bbb;
+}
+
+/* お知らせ */
+
+.notice {
+    max-width: 1250px;
+    margin: -35px auto 0;
+    position: relative;
+    background: white;
+    padding: 30px 35px;
+    border-left: 5px solid var(--red);
+    box-shadow: 0 10px 35px #0002;
+}
+
+.notice h2 {
+    color: var(--red);
+    margin-top: 0;
+}
+
+.news-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.news-date {
+    color: #777;
+    font-size: 14px;
+}
+
+.news-label {
+    color: white;
+    background: var(--red);
+    padding: 3px 12px;
+    font-size: 12px;
+}
+
+/* サービス */
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.service-card {
+    background: white;
+    border-bottom: 3px solid var(--red);
+    padding: 32px;
+    box-shadow: 0 5px 20px #0001;
+    transition: .3s;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px #0002;
+}
+
+.service-number {
+    color: var(--red);
+    font-size: 36px;
+    font-weight: 900;
+}
+
+.service-card h3 {
+    font-size: 23px;
+    margin: 10px 0;
+}
+
+.service-card p {
+    color: #666;
+    font-size: 14px;
+}
+
+.more {
+    display: inline-block;
+    color: var(--red);
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* 事業詳細 */
+
+.detail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.detail.reverse .detail-visual {
+    order: 2;
+}
+
+.detail-visual {
+    min-height: 320px;
+    background: linear-gradient(135deg, #101114, #34373d);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    border-bottom: 5px solid var(--red);
+    text-align: center;
+}
+
+.detail-visual .big-number {
+    font-size: 75px;
+    font-weight: 900;
+    color: #ffffff25;
+    line-height: 1;
+}
+
+.detail-visual strong {
+    font-size: 28px;
+    letter-spacing: .1em;
+}
+
+.detail-visual small {
+    color: #bbb;
+    letter-spacing: .15em;
+}
+
+.detail-text h2 {
+    font-size: 32px;
+    margin: 10px 0 20px;
+}
+
+.detail-text .en {
+    color: var(--red);
+    font-weight: bold;
+    letter-spacing: .15em;
+}
+
+.check-list {
+    list-style: none;
+    padding: 0;
+}
+
+.check-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.check-list li::before {
+    content: "✓";
+    color: var(--red);
+    font-weight: bold;
+    margin-right: 12px;
+}
+
+/* 特徴 */
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.feature {
+    padding: 30px;
+    border: 1px solid #414349;
+}
+
+.feature strong {
+    display: block;
+    color: #ff4354;
+    font-size: 36px;
+}
+
+.feature h3 {
+    font-size: 21px;
+}
+
+.feature p {
+    color: #bbb;
+    font-size: 14px;
+}
+
+/* 車検の流れ */
+
+.flow-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+}
+
+.flow-item {
+    background: white;
+    padding: 25px 18px;
+    border-top: 4px solid var(--red);
+}
+
+.flow-item small {
+    color: var(--red);
+    font-weight: bold;
+}
+
+.flow-item h3 {
+    font-size: 18px;
+}
+
+.flow-item p {
+    font-size: 14px;
+    color: #666;
+}
+
+/* 会社情報 */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.store-photo {
+    width: 100%;
+    min-height: 300px;
+    background: #222 url("store.jpg") center/cover no-repeat;
+    border-bottom: 5px solid var(--red);
+}
+
+.history {
+    margin: 30px 0;
+    border-left: 2px solid var(--red);
+    padding-left: 25px;
+}
+
+.history-item {
+    margin-bottom: 30px;
+}
+
+.history-item strong {
+    color: var(--red);
+    font-size: 24px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th, td {
+    padding: 20px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    width: 25%;
+    background: #e9eaed;
+}
+
+/* FAQ */
+
+details {
+    background: white;
+    margin-bottom: 14px;
+    border-left: 3px solid var(--red);
+}
+
+summary {
+    padding: 22px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+details p {
+    margin: 0;
+    padding: 0 25px 25px;
+    color: #555;
+}
+
+/* 地図 */
+
+.map {
+    width: 100%;
+    height: 420px;
+    border: 0;
+    margin-top: 25px;
+}
+
+/* お問い合わせ */
+
+.contact {
+    background: #101114;
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.contact::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("main-logo.png") center/contain no-repeat;
+    opacity: .04;
+    pointer-events: none;
+}
+
+.contact .container {
+    position: relative;
+}
+
+.contact .tel {
+    font-size: clamp(30px, 5vw, 60px);
+    font-weight: 900;
+    letter-spacing: .05em;
+    margin: 15px 0;
+}
+
+.contact-hours {
+    margin: 25px auto;
+    max-width: 500px;
+    padding: 20px;
+    border: 1px solid #555;
+}
+
+/* フッター */
+
+footer {
+    background: #08090b;
+    color: #aaa;
+    padding: 45px 7% 25px;
+}
+
+.footer-grid {
+    max-width: 1250px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 30px;
+}
+
+footer h3 {
+    color: white;
+}
+
+footer a {
+    display: block;
+    font-size: 14px;
+    padding: 5px 0;
+}
+
+.copyright {
+    text-align: center;
+    border-top: 1px solid #333;
+    margin-top: 30px;
+    padding-top: 20px;
+    font-size: 12px;
+}
+
+.back-top {
+    position: fixed;
+    right: 20px;
+    bottom: 25px;
+    z-index: 90;
+    background: var(--red);
+    color: white;
+    padding: 10px 16px;
+    font-weight: bold;
+}
+
+.mobile-contact {
+    display: none;
+}
+
+/* アニメーション */
+
+.js .reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .7s, transform .7s;
+}
+
+.js .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* スマートフォン対応 */
+
+@media(max-width: 1000px) {
+    .menu-button {
+        display: block;
     }
 
-    html {
-      scroll-behavior: smooth;
+    nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #101114;
+        padding: 20px 7%;
     }
 
-    body {
-      margin: 0;
-      font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", Arial, sans-serif;
-      color: #1f2937;
-      background: #f6f7f9;
-      line-height: 1.8;
+    nav.open {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
+    .service-grid,
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(9, 18, 36, 0.96);
-      color: white;
-      padding: 14px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 8px 24px rgba(0,0,0,.18);
+    .flow-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    .header-logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-weight: 800;
-      letter-spacing: .06em;
+    .detail,
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
     }
 
-    .header-logo img {
-      height: 46px;
-      width: auto;
+    .detail.reverse .detail-visual {
+        order: 0;
     }
+}
 
-    nav a {
-      margin-left: 24px;
-      font-size: 14px;
-      opacity: .9;
-    }
-
-    nav a:hover {
-      opacity: 1;
-      color: #f87171;
-    }
-
+@media(max-width: 600px) {
     .hero {
-      position: relative;
-      overflow: hidden;
-      color: white;
-      padding: 120px 8% 105px;
-      background:
-        linear-gradient(90deg, rgba(5, 12, 28, .9), rgba(15, 23, 42, .72)),
-        url("https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1600&q=80") center/cover;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      right: -120px;
-      top: 40px;
-      width: 620px;
-      height: 260px;
-      background: url("main-logo.png") center/contain no-repeat;
-      opacity: .12;
-      pointer-events: none;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 1;
-      max-width: 880px;
-    }
-
-    .badge {
-      display: inline-block;
-      background: #dc2626;
-      padding: 6px 16px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 800;
-      margin-bottom: 20px;
-    }
-
-    .hero h1 {
-      font-size: clamp(38px, 6vw, 72px);
-      line-height: 1.18;
-      margin: 0 0 22px;
-      letter-spacing: .04em;
-    }
-
-    .hero p {
-      max-width: 760px;
-      font-size: 18px;
-      opacity: .95;
-    }
-
-    .hero-logo {
-      width: min(480px, 90%);
-      margin: 28px 0 0;
-      filter: drop-shadow(0 16px 24px rgba(0,0,0,.35));
-    }
-
-    .btns {
-      margin-top: 34px;
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 13px 24px;
-      border-radius: 10px;
-      font-weight: 800;
-      transition: .25s;
-    }
-
-    .btn.red {
-      background: #dc2626;
-      color: white;
-    }
-
-    .btn.white {
-      background: white;
-      color: #111827;
-    }
-
-    .btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 24px rgba(0,0,0,.2);
+        min-height: 540px;
+        padding: 70px 6%;
     }
 
     section {
-      padding: 78px 8%;
+        padding: 55px 6%;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .service-grid,
+    .feature-grid,
+    .flow-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
     }
 
     .notice {
-      position: relative;
-      background: white;
-      margin: -42px 8% 0;
-      padding: 34px;
-      border-left: 7px solid #dc2626;
-      border-radius: 18px;
-      box-shadow: 0 14px 40px rgba(0,0,0,.12);
-      z-index: 5;
+        margin: -25px 5% 0;
+        padding: 22px;
     }
 
-    .notice h2 {
-      margin: 0 0 10px;
-      color: #991b1b;
-      font-size: 28px;
+    .news-item {
+        flex-wrap: wrap;
+        gap: 8px;
     }
 
-    .notice strong {
-      color: #111827;
-    }
-
-    .title {
-      text-align: center;
-      margin-bottom: 42px;
-    }
-
-    .title .en {
-      color: #dc2626;
-      font-weight: 800;
-      letter-spacing: .16em;
-      font-size: 13px;
-    }
-
-    .title h2 {
-      font-size: clamp(30px, 4vw, 42px);
-      margin: 4px 0 6px;
-      color: #0f172a;
-    }
-
-    .title p {
-      color: #6b7280;
-      margin: 0;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-      max-width: 1150px;
-      margin: auto;
-    }
-
-    .card {
-      background: white;
-      padding: 30px 26px;
-      border-radius: 18px;
-      box-shadow: 0 10px 28px rgba(0,0,0,.07);
-      transition: .25s;
-      border: 1px solid #eef2f7;
-    }
-
-    .card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 16px 36px rgba(0,0,0,.12);
-    }
-
-    .card span {
-      font-size: 38px;
-    }
-
-    .card h3 {
-      margin: 12px 0 8px;
-      font-size: 22px;
-      color: #0f172a;
-    }
-
-    .about {
-      background: #fff;
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.1fr .9fr;
-      gap: 36px;
-      align-items: center;
-      max-width: 1150px;
-      margin: auto;
-    }
-
-    .about-text h2 {
-      font-size: 38px;
-      color: #0f172a;
-      margin: 0 0 16px;
-    }
-
-    .about-box {
-      background: linear-gradient(135deg, #111827, #0b1633);
-      color: white;
-      padding: 36px;
-      border-radius: 20px;
-      box-shadow: 0 16px 38px rgba(0,0,0,.18);
-    }
-
-    .about-box h3 {
-      font-size: 24px;
-      margin-top: 0;
-    }
-
-    .company {
-      background: #f6f7f9;
-    }
-
-    table {
-      width: 100%;
-      max-width: 1000px;
-      margin: auto;
-      border-collapse: collapse;
-      background: white;
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 10px 28px rgba(0,0,0,.07);
+    .detail-visual {
+        min-height: 230px;
     }
 
     th, td {
-      padding: 18px;
-      border-bottom: 1px solid #e5e7eb;
-      text-align: left;
-    }
-
-    th {
-      width: 28%;
-      background: #f1f5f9;
-      color: #0f172a;
+        padding: 12px;
+        font-size: 13px;
     }
 
     .map {
-      background: white;
+        height: 300px;
     }
 
-    .map-wrap {
-      max-width: 1100px;
-      margin: auto;
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: 0 16px 42px rgba(0,0,0,.14);
-    }
-
-    .map iframe {
-      width: 100%;
-      height: 450px;
-      border: 0;
-      display: block;
-    }
-
-    .contact {
-      position: relative;
-      overflow: hidden;
-      background: #07152b;
-      color: white;
-      text-align: center;
-      padding: 90px 8%;
-    }
-
-    .contact::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: url("main-logo.png") center center no-repeat;
-      background-size: min(760px, 90%);
-      opacity: .06;
-      z-index: 0;
-    }
-
-    .contact > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    .contact h2 {
-      font-size: clamp(32px, 5vw, 48px);
-      margin: 0 0 12px;
-    }
-
-    .tel {
-      display: inline-block;
-      font-size: clamp(32px, 5vw, 46px);
-      font-weight: 900;
-      margin: 18px 0;
-      color: #fff;
-      letter-spacing: .03em;
-    }
-
-    .floating-tel {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 200;
-      background: #dc2626;
-      color: white;
-      padding: 14px 18px;
-      border-radius: 999px;
-      font-weight: 900;
-      box-shadow: 0 12px 28px rgba(220,38,38,.35);
-    }
-
-    footer {
-      background: #020617;
-      color: #9ca3af;
-      text-align: center;
-      padding: 26px 8%;
-      font-size: 13px;
-    }
-
-    @media (max-width: 900px) {
-      header {
+    .mobile-contact {
         display: block;
-      }
-
-      nav {
-        margin-top: 12px;
-      }
-
-      nav a {
-        margin: 0 14px 0 0;
-      }
-
-      .cards {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .about-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero::after {
-        opacity: .08;
-        right: -220px;
-      }
-    }
-
-    @media (max-width: 560px) {
-      header,
-      section,
-      .hero,
-      .contact {
-        padding-left: 6%;
-        padding-right: 6%;
-      }
-
-      .header-logo img {
-        height: 40px;
-      }
-
-      .cards {
-        grid-template-columns: 1fr;
-      }
-
-      .notice {
-        margin-left: 6%;
-        margin-right: 6%;
-        padding: 24px;
-      }
-
-      th, td {
-        display: block;
+        position: fixed;
+        bottom: 0;
+        left: 0;
         width: 100%;
-      }
-
-      th {
-        border-bottom: none;
-      }
-
-      .map iframe {
-        height: 360px;
-      }
-
-      .floating-tel {
-        left: 16px;
-        right: 16px;
+        padding: 12px;
+        background: var(--red);
+        color: white;
         text-align: center;
-      }
+        font-weight: bold;
+        z-index: 99;
     }
-  </style>
+
+    .back-top {
+        bottom: 75px;
+    }
+
+    body {
+        padding-bottom: 55px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .js .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+</style>
 </head>
 
-<body>
+<body id="top">
 
 <header>
-  <a href="#" class="header-logo">
-    <img src="logo.png" alt="三興オート株式会社 ロゴ">
-    <span>三興オート株式会社</span>
-  </a>
+    <div class="header-inner">
+        <a class="logo" href="#top">
+            三興オート株式会社
+            <small>SANKOH AUTO CO., LTD.</small>
+        </a>
 
-  <nav>
-    <a href="#notice">移転のお知らせ</a>
-    <a href="#service">サービス</a>
-    <a href="#company">会社概要</a>
-    <a href="#access">アクセス</a>
-    <a href="#contact">お問い合わせ</a>
-  </nav>
+        <button class="menu-button"
+            aria-label="メニュー"
+            aria-expanded="false"
+            aria-controls="navigation"
+            onclick="toggleMenu()">
+            MENU ☰
+        </button>
+
+        <nav id="navigation">
+            <a href="#top">ホーム</a>
+            <a href="#service">事業内容</a>
+            <a href="#about">会社概要</a>
+            <a href="#factory">工場紹介</a>
+            <a href="#news">お知らせ</a>
+            <a href="#faq">よくある質問</a>
+            <a href="#access">アクセス</a>
+            <a href="#contact">お問い合わせ</a>
+        </nav>
+    </div>
 </header>
 
 <main>
 
-  <section class="hero">
-    <div class="hero-content">
-      <div class="badge">店舗移転のお知らせ</div>
-      <h1>車のことなら、<br>三興オートへ。</h1>
-      <p>
-        京都市内で、自動車整備・車検・車両販売・リース・カッティング・保険代理店まで。
-        お客様のカーライフを幅広く、丁寧にサポートいたします。
-      </p>
+<!-- メインビジュアル -->
 
-      <img class="hero-logo" src="main-logo.png" alt="三興オート株式会社">
+<div class="hero">
+    <div class="hero-inner">
+        <div class="hero-label">
+            EST. 1965 — KYOTO JAPAN
+        </div>
 
-      <div class="btns">
-        <a class="btn red" href="#contact">お問い合わせする</a>
-        <a class="btn white" href="#access">アクセスを見る</a>
-      </div>
+        <h1>
+            クルマとともに、<br>
+            <span>これからも。</span>
+        </h1>
+
+        <p>
+            京都市上京区の三興オート株式会社。<br>
+            自動車販売から車検・整備まで、
+            お客様のカーライフを幅広くサポートいたします。
+        </p>
+
+        <div class="buttons">
+            <a class="btn btn-red" href="#service">
+                事業内容を見る →
+            </a>
+            <a class="btn btn-outline" href="#contact">
+                お問い合わせ
+            </a>
+        </div>
     </div>
-  </section>
+</div>
 
-  <div id="notice" class="notice">
+<!-- 移転のお知らせ -->
+
+<div class="notice">
     <h2>事務所・店舗移転のお知らせ</h2>
-    <p>
-      平素より三興オート株式会社をご利用いただき、誠にありがとうございます。<br>
-      このたび弊社は、建物の老朽化にともない下記住所へ事務所・店舗を移転いたします。
-      新店舗でも、これまで以上に安心してご利用いただけるサービスをご提供してまいります。
-    </p>
-    <p>
-      <strong>新住所：</strong>〒602-0954 京都府京都市上京区一条通油小路西入西川端町558<br>
-      <strong>電話番号：</strong>075-431-4331<br>
-      ※電話・FAX番号に変更はございません。
-    </p>
-  </div>
 
-  <section id="service">
-    <div class="title">
-      <div class="en">SERVICE</div>
-      <h2>サービス内容</h2>
-      <p>車に関するご相談をまとめてサポートします。</p>
+    <p>
+        平素より三興オート株式会社をご利用いただき、
+        誠にありがとうございます。
+        このたび弊社は事務所・店舗を移転いたしました。
+        新店舗でも、皆様のご来店を心よりお待ちしております。
+    </p>
+
+    <strong>新住所：</strong>
+    京都市上京区一条通り油小路西入る西川端町558
+    <br>
+    <strong>電話番号：</strong>
+    075-431-4331
+    <br>
+    ※電話・FAX番号に変更はございません。
+</div>
+
+<!-- 事業内容 -->
+
+<section id="service">
+<div class="container reveal">
+
+    <div class="section-title">
+        <span class="en">OUR SERVICES</span>
+        <h2>事業内容</h2>
+        <p>クルマに関する幅広いご相談に対応いたします。</p>
     </div>
 
-    <div class="cards">
-      <div class="card">
-        <span>🔧</span>
-        <h3>整備・車検</h3>
-        <p>日常点検、修理、メンテナンス、車検など、安全な走行を支える整備に対応します。</p>
-      </div>
+    <div class="service-grid">
 
-      <div class="card">
-        <span>🔨</span>
-        <h3>鈑金</h3>
-        <p>鈑金のご相談から必要な整備まで、安心してお任せいただけます。</p>
-      </div>
+        <a class="service-card" href="#maintenance">
+            <span class="service-number">01</span>
+            <h3>車検・整備</h3>
+            <p>車検、点検、修理など、安全なカーライフを支えるメンテナンス。</p>
+            <span class="more">詳しく見る →</span>
+        </a>
 
-      <div class="card">
-        <span>🚗</span>
-        <h3>車両販売・買取</h3>
-        <p>新車・中古車のご相談から購入後のサポートまで丁寧に対応します。下取車の査定もいたします。</p>
-      </div>
+        <a class="service-card" href="#sales">
+            <span class="service-number">02</span>
+            <h3>車両販売</h3>
+            <p>新車・中古車のご相談から購入後のサポートまで。</p>
+            <span class="more">詳しく見る →</span>
+        </a>
 
-      <div class="card">
-        <span>📄</span>
-        <h3>リース</h3>
-        <p>法人・個人のお客様に合わせたカーリースをご提案します。</p>
-      </div>
+        <a class="service-card" href="#lease">
+            <span class="service-number">03</span>
+            <h3>カーリース</h3>
+            <p>法人・個人のお客様に合わせた車両利用のご提案。</p>
+            <span class="more">詳しく見る →</span>
+        </a>
 
-      <div class="card">
-        <span>✂️</span>
-        <h3>カッティング</h3>
-        <p>社名ステッカー、看板、車両マーキングなどの制作に対応します。</p>
-      </div>
+        <a class="service-card" href="#insurance">
+            <span class="service-number">04</span>
+            <h3>自動車保険</h3>
+            <p>万が一の事故やトラブルに備えた自動車保険のご相談。</p>
+            <span class="more">詳しく見る →</span>
+        </a>
 
-      <div class="card">
-        <span>🛡️</span>
-        <h3>保険代理店</h3>
-        <p>万が一に備えた自動車保険のご相談も承ります。</p>
-      </div>
+        <a class="service-card" href="#cutting">
+            <span class="service-number">05</span>
+            <h3>カッティング施工</h3>
+            <p>社名ステッカー、看板、車両マーキングなどの制作。</p>
+            <span class="more">詳しく見る →</span>
+        </a>
+
+        <a class="service-card" href="#business">
+            <span class="service-number">06</span>
+            <h3>法人のお客様</h3>
+            <p>社用車の購入、リース、整備などのご相談。</p>
+            <span class="more">詳しく見る →</span>
+        </a>
+
     </div>
-  </section>
+</div>
+</section>
 
-  <section class="about">
+<!-- 三興オートの特徴 -->
+
+<section class="dark-section">
+<div class="container reveal">
+
+    <div class="section-title">
+        <span class="en">OUR STRENGTHS</span>
+        <h2>三興オートの特徴</h2>
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature">
+            <strong>01</strong>
+            <h3>1965年設立</h3>
+            <p>
+                長年にわたり、地域のお客様の
+                カーライフをサポートしてまいりました。
+            </p>
+        </div>
+
+        <div class="feature">
+            <strong>02</strong>
+            <h3>幅広い事業内容</h3>
+            <p>
+                車検・整備から販売、リース、保険まで、
+                クルマに関するご相談を承ります。
+            </p>
+        </div>
+
+        <div class="feature">
+            <strong>03</strong>
+            <h3>地域に根ざしたサービス</h3>
+            <p>
+                京都市上京区を拠点に、
+                丁寧でわかりやすい対応を大切にしています。
+            </p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- 車検・整備 -->
+
+<section id="maintenance" class="white-section">
+<div class="container detail reveal">
+
+    <div class="detail-visual">
+        <span class="big-number">01</span>
+        <strong>MAINTENANCE</strong>
+        <small>INSPECTION & REPAIR</small>
+    </div>
+
+    <div class="detail-text">
+        <span class="en">MAINTENANCE</span>
+        <h2>車検・点検・整備</h2>
+
+        <p>
+            大切なお車を安心してご利用いただくために。
+            車検や定期点検、日常のメンテナンスなど、
+            お車の状態に応じた整備をご相談いただけます。
+        </p>
+
+        <ul class="check-list">
+            <li>車検・定期点検</li>
+            <li>一般整備・修理</li>
+            <li>エンジンオイル交換</li>
+            <li>タイヤ・バッテリーの点検相談</li>
+            <li>異音・警告灯などの不具合相談</li>
+        </ul>
+
+        <a class="btn btn-red" href="#contact">
+            整備について相談する
+        </a>
+    </div>
+
+</div>
+</section>
+
+<!-- 車検の流れ -->
+
+<section id="inspection-flow">
+<div class="container reveal">
+
+    <div class="section-title">
+        <span class="en">INSPECTION FLOW</span>
+        <h2>車検の一般的な流れ</h2>
+    </div>
+
+    <div class="flow-grid">
+
+        <div class="flow-item">
+            <small>STEP 01</small>
+            <h3>お問い合わせ</h3>
+            <p>お電話にて車検のご相談。</p>
+        </div>
+
+        <div class="flow-item">
+            <small>STEP 02</small>
+            <h3>ご予約</h3>
+            <p>入庫日やお車の情報を確認します。</p>
+        </div>
+
+        <div class="flow-item">
+            <small>STEP 03</small>
+            <h3>点検・お見積り</h3>
+            <p>お車の状態や必要な整備内容を確認します。</p>
+        </div>
+
+        <div class="flow-item">
+            <small>STEP 04</small>
+            <h3>整備・検査</h3>
+            <p>必要な整備および車検手続きを進めます。</p>
+        </div>
+
+        <div class="flow-item">
+            <small>STEP 05</small>
+            <h3>お引き渡し</h3>
+            <p>作業内容などをご確認いただきます。</p>
+        </div>
+
+    </div>
+
+    <h3>車検時にご用意いただくもの</h3>
+
+    <ul class="check-list">
+        <li>自動車検査証（車検証）</li>
+        <li>自動車損害賠償責任保険証明書</li>
+        <li>納税証明書（必要な場合）</li>
+    </ul>
+
+    <p>※必要書類や作業日程は事前にお問い合わせください。</p>
+
+</div>
+</section>
+
+<!-- 車両販売 -->
+
+<section id="sales" class="white-section">
+<div class="container detail reverse reveal">
+
+    <div class="detail-visual">
+        <span class="big-number">02</span>
+        <strong>CAR SALES</strong>
+        <small>NEW & USED CARS</small>
+    </div>
+
+    <div class="detail-text">
+        <span class="en">CAR SALES</span>
+        <h2>新車・中古車販売</h2>
+
+        <p>
+            通勤、日常のお買い物、ご家族でのお出かけ、
+            お仕事でのご利用など。
+            お客様のライフスタイルに合わせた
+            お車選びをサポートいたします。
+        </p>
+
+        <ul class="check-list">
+            <li>新車購入のご相談</li>
+            <li>中古車購入のご相談</li>
+            <li>お乗り換えのご相談</li>
+            <li>社用車・営業車のご相談</li>
+            <li>購入後のメンテナンス相談</li>
+        </ul>
+
+        <a class="btn btn-red" href="#contact">
+            車両購入について相談する
+        </a>
+    </div>
+
+</div>
+</section>
+
+<!-- カーリース -->
+
+<section id="lease">
+<div class="container detail reveal">
+
+    <div class="detail-visual">
+        <span class="big-number">03</span>
+        <strong>CAR LEASING</strong>
+        <small>PERSONAL & BUSINESS</small>
+    </div>
+
+    <div class="detail-text">
+        <span class="en">CAR LEASING</span>
+        <h2>カーリース</h2>
+
+        <p>
+            車両を購入する以外の選択肢として、
+            カーリースをご提案いたします。
+            ご利用目的や契約内容に応じた
+            お車の利用方法をご相談ください。
+        </p>
+
+        <ul class="check-list">
+            <li>法人向けカーリース</li>
+            <li>個人向けカーリース</li>
+            <li>営業車・社用車の導入相談</li>
+            <li>車両維持費に関するご相談</li>
+        </ul>
+
+        <p>
+            ※月額料金、契約期間、整備費用などは
+            契約内容によって異なります。
+        </p>
+
+        <a class="btn btn-red" href="#contact">
+            リースについて相談する
+        </a>
+    </div>
+
+</div>
+</section>
+
+<!-- 自動車保険 -->
+
+<section id="insurance" class="white-section">
+<div class="container detail reverse reveal">
+
+    <div class="detail-visual">
+        <span class="big-number">04</span>
+        <strong>INSURANCE</strong>
+        <small>AUTOMOBILE INSURANCE</small>
+    </div>
+
+    <div class="detail-text">
+        <span class="en">INSURANCE</span>
+        <h2>自動車保険</h2>
+
+        <p>
+            万が一の事故やトラブルに備えるために。
+            お車の使用状況に合わせた自動車保険について
+            ご相談を承ります。
+        </p>
+
+        <ul class="check-list">
+            <li>自動車保険の新規加入相談</li>
+            <li>現在の補償内容のご相談</li>
+            <li>車両入替時の保険相談</li>
+            <li>法人車両の保険相談</li>
+        </ul>
+
+        <a class="btn btn-red" href="#contact">
+            保険について相談する
+        </a>
+    </div>
+
+</div>
+</section>
+
+<!-- カッティング施工 -->
+
+<section id="cutting">
+<div class="container detail reveal">
+
+    <div class="detail-visual">
+        <span class="big-number">05</span>
+        <strong>CUTTING</strong>
+        <small>LETTERING & SIGN DESIGN</small>
+    </div>
+
+    <div class="detail-text">
+        <span class="en">CUTTING</span>
+        <h2>カッティング施工</h2>
+
+        <p>
+            企業名やロゴ、文字などを車両や看板に。
+            用途に合わせたカッティングステッカーの
+            制作・施工をご相談いただけます。
+        </p>
+
+        <ul class="check-list">
+            <li>社名・会社ロゴステッカー</li>
+            <li>営業車・社用車のマーキング</li>
+            <li>看板用カッティング文字</li>
+            <li>オリジナルステッカーの制作相談</li>
+        </ul>
+
+        <a class="btn btn-red" href="#contact">
+            カッティングについて相談する
+        </a>
+    </div>
+
+</div>
+</section>
+
+<!-- 法人向け -->
+
+<section id="business" class="dark-section">
+<div class="container reveal">
+
+    <div class="section-title">
+        <span class="en">FOR BUSINESS</span>
+        <h2>法人のお客様へ</h2>
+        <p>企業活動を支える社用車についてご相談ください。</p>
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature">
+            <strong>01</strong>
+            <h3>車両の導入</h3>
+            <p>営業車・業務用車両の購入やリースのご相談。</p>
+        </div>
+
+        <div class="feature">
+            <strong>02</strong>
+            <h3>車両の維持・整備</h3>
+            <p>社用車の車検や点検、メンテナンスのご相談。</p>
+        </div>
+
+        <div class="feature">
+            <strong>03</strong>
+            <h3>企業ロゴ・社名施工</h3>
+            <p>営業車や業務用車両へのカッティング施工。</p>
+        </div>
+
+    </div>
+
+    <div style="text-align:center;margin-top:35px;">
+        <a class="btn btn-red" href="#contact">
+            法人のお客様のお問い合わせ
+        </a>
+    </div>
+
+</div>
+</section>
+
+<!-- 会社紹介 -->
+
+<section id="about" class="white-section">
+<div class="container reveal">
+
+    <div class="section-title">
+        <span class="en">ABOUT US</span>
+        <h2>三興オートについて</h2>
+    </div>
+
     <div class="about-grid">
-      <div class="about-text">
-        <h2>地域に根ざした<br>カーライフサポート</h2>
-        <p>
-          三興オート株式会社は、京都市内で自動車整備・販売を中心に、
-          リース、保険、カッティング施工まで幅広く対応しています。
-        </p>
-        <p>
-          お客様に安心して車をご利用いただけるよう、丁寧でわかりやすい対応を大切にしています。
-        </p>
-      </div>
 
-      <div class="about-box">
-        <h3>こんな方におすすめ</h3>
-        <p>
-          ・車検や整備を相談したい<br>
-          ・車を購入、リースしたい<br>
-          ・社用車の管理を任せたい<br>
-          ・車両や看板に文字を入れたい<br>
-          ・自動車保険について相談したい
-        </p>
-      </div>
-    </div>
-  </section>
+        <div class="store-photo"
+             role="img"
+             aria-label="三興オート新店舗外観">
+        </div>
 
-  <section id="company" class="company">
-    <div class="title">
-      <div class="en">COMPANY</div>
-      <h2>会社概要</h2>
+        <div>
+            <h2>地域とともに、1965年から。</h2>
+
+            <p>
+                三興オート株式会社は、
+                京都市上京区を拠点とする自動車サービス会社です。
+            </p>
+
+            <p>
+                自動車の販売・整備をはじめ、
+                カーリース、自動車保険、
+                カッティング施工まで、
+                お客様のさまざまなご相談に対応しています。
+            </p>
+
+            <p>
+                これからも地域に根ざした企業として、
+                お客様に安心してお車をご利用いただけるよう
+                努めてまいります。
+            </p>
+        </div>
+
     </div>
+
+    <h2>会社沿革</h2>
+
+    <div class="history">
+        <div class="history-item">
+            <strong>1965</strong>
+            <p>三興オート株式会社 設立</p>
+        </div>
+
+        <div class="history-item">
+            <strong>2026</strong>
+            <p>京都市上京区の新店舗へ移転</p>
+        </div>
+    </div>
+
+    <h2>会社概要</h2>
 
     <table>
-      <tr>
-        <th>会社名</th>
-        <td>三興オート株式会社</td>
-      </tr>
-      <tr>
-        <th>設立</th>
-        <td>1965年</td>
-      </tr>
-      <tr>
-        <th>旧住所</th>
-        <td>〒602-8221 京都府京都市上京区西堀川通り元誓願寺下ル堀川上之町839</td>
-      </tr>
-       <tr>
-        <th>新住所</th>
-        <td>〒602-0954 京都府京都市上京区一条通油小路西入西川端町558</td>
-      </tr>
-      <tr>
-        <th>電話番号</th>
-        <td>075-431-4331</td>
-      </tr>
-      <tr>
-        <th>事業内容</th>
-        <td>整備、車検、車両販売、リース、カッティング、保険代理店</td>
-      </tr>
+        <tr>
+            <th>会社名</th>
+            <td>三興オート株式会社</td>
+        </tr>
+        <tr>
+            <th>設立</th>
+            <td>1965年</td>
+        </tr>
+        <tr>
+            <th>所在地</th>
+            <td>〒602-0954<br>
+                京都市上京区一条通り油小路西入る西川端町558
+            </td>
+        </tr>
+        <tr>
+            <th>電話番号</th>
+            <td><a href="tel:0754314331">075-431-4331</a></td>
+        </tr>
+        <tr>
+            <th>営業時間</th>
+            <td>平日 9:00〜17:30<br>土曜 9:00〜17:00</td>
+        </tr>
+        <tr>
+            <th>定休日</th>
+            <td>第2・第4土曜日、日曜日、祝日</td>
+        </tr>
+        <tr>
+            <th>事業内容</th>
+            <td>
+                車検・整備<br>
+                車両販売<br>
+                カーリース<br>
+                自動車保険<br>
+                カッティング施工
+            </td>
+        </tr>
     </table>
-  </section>
 
-  <section id="access" class="map">
-    <div class="title">
-      <div class="en">ACCESS</div>
-      <h2>アクセス</h2>
-      <p>新店舗所在地※建設中のため、地図上では住所周辺が表示される場合があります。</p>
+</div>
+</section>
+
+<!-- 工場紹介 -->
+
+<section id="factory">
+<div class="container reveal">
+
+    <div class="section-title">
+        <span class="en">OUR WORKSHOP</span>
+        <h2>整備工場紹介</h2>
+        <p>お客様のカーライフを支える整備サービス。</p>
     </div>
 
-    <div class="map-wrap">
-      <iframe
-        src="https://www.google.com/maps?q=〒602-0954%20京都府京都市上京区一条通油小路西入西川端町558&output=embed"
-        loading="lazy"
-        allowfullscreen
-        referrerpolicy="no-referrer-when-downgrade">
-      </iframe>
-    </div>
-  </section>
+    <div class="service-grid">
 
-  <section id="contact" class="contact">
-    <h2>お問い合わせ</h2>
-    <p>車の整備・車検・販売・リース・保険・カッティングのご相談はこちら</p>
-    <a class="tel" href="tel:0754314331">075-431-4331</a>
+        <div class="service-card">
+            <span class="service-number">01</span>
+            <h3>車両点検</h3>
+            <p>お車の状態や気になる症状についてご相談いただけます。</p>
+        </div>
+
+        <div class="service-card">
+            <span class="service-number">02</span>
+            <h3>メンテナンス</h3>
+            <p>日常のオイル交換や各種消耗品の点検など。</p>
+        </div>
+
+        <div class="service-card">
+            <span class="service-number">03</span>
+            <h3>車検・修理</h3>
+            <p>車検やお車の不具合に関するご相談を承ります。</p>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- お知らせ -->
+
+<section id="news" class="white-section">
+<div class="container reveal">
+
+    <div class="section-title">
+        <span class="en">NEWS</span>
+        <h2>お知らせ</h2>
+    </div>
+
+    <div class="news-item">
+        <span class="news-date">2026.11</span>
+        <span class="news-label">重要</span>
+        <a href="#access">
+            事務所・店舗移転のお知らせ
+        </a>
+    </div>
+
+    <div class="news-item">
+        <span class="news-date">2026.11</span>
+        <span class="news-label">お知らせ</span>
+        <a href="#top">
+            公式ホームページのご案内
+        </a>
+    </div>
+
+</div>
+</section>
+
+<!-- よくある質問 -->
+
+<section id="faq">
+<div class="container reveal">
+
+    <div class="section-title">
+        <span class="en">FAQ</span>
+        <h2>よくある質問</h2>
+    </div>
+
+    <details>
+        <summary>Q. 車検の相談はいつ頃からできますか？</summary>
+        <p>
+            車検満了日が近づく前に、余裕を持って
+            お電話にてご相談ください。
+        </p>
+    </details>
+
+    <details>
+        <summary>Q. 車検にはいくらかかりますか？</summary>
+        <p>
+            車種や年式、お車の状態、必要な整備内容によって
+            異なります。詳しくはお問い合わせください。
+        </p>
+    </details>
+
+    <details>
+        <summary>Q. オイル交換だけでも相談できますか？</summary>
+        <p>
+            オイル交換などの日常的なメンテナンスについても
+            お問い合わせください。
+        </p>
+    </details>
+
+    <details>
+        <summary>Q. 車から異音がする場合はどうすればいいですか？</summary>
+        <p>
+            異音が発生する状況やお車の状態をお知らせください。
+            安全な走行に不安がある場合は無理に運転せず、
+            まずはご相談ください。
+        </p>
+    </details>
+
+    <details>
+        <summary>Q. 新車・中古車の購入相談はできますか？</summary>
+        <p>
+            新車・中古車の購入についてご相談を承ります。
+            ご希望の車種やご予算などをお知らせください。
+        </p>
+    </details>
+
+    <details>
+        <summary>Q. 法人でもカーリースを利用できますか？</summary>
+        <p>
+            法人のお客様向けのカーリースについても
+            ご相談を承っております。
+        </p>
+    </details>
+
+    <details>
+        <summary>Q. 社用車に会社名を入れることはできますか？</summary>
+        <p>
+            社名やロゴなどのカッティング施工について
+            ご相談いただけます。
+        </p>
+    </details>
+
+    <details>
+        <summary>Q. 移転後の電話番号は変わりましたか？</summary>
+        <p>
+            電話・FAX番号に変更はございません。
+            電話番号は075-431-4331です。
+        </p>
+    </details>
+
+    <details>
+        <summary>Q. 土曜日も営業していますか？</summary>
+        <p>
+            第2・第4土曜日を除き、
+            土曜日は9:00〜17:00の営業です。
+            祝日は定休日となります。
+        </p>
+    </details>
+
+</div>
+</section>
+
+<!-- アクセス -->
+
+<section id="access" class="white-section">
+<div class="container reveal">
+
+    <div class="section-title">
+        <span class="en">ACCESS</span>
+        <h2>アクセス</h2>
+    </div>
+
+    <h3>三興オート株式会社</h3>
+
     <p>
-      営業時間 9:00〜17:30<br>
-      定休日 土日・祝日
+        〒602-0954<br>
+        京都市上京区一条通り油小路西入る西川端町558
     </p>
-  </section>
+
+    <iframe
+        class="map"
+        title="三興オート株式会社の所在地"
+        src="https://maps.google.com/maps?q=京都市上京区西川端町558&output=embed"
+        loading="lazy"
+        allowfullscreen>
+    </iframe>
+
+    <div style="text-align:center;margin-top:25px;">
+        <a class="btn btn-red"
+           href="https://www.google.com/maps/search/?api=1&query=京都市上京区西川端町558"
+           target="_blank"
+           rel="noopener noreferrer">
+            Googleマップで開く →
+        </a>
+    </div>
+
+</div>
+</section>
+
+<!-- お問い合わせ -->
+
+<section id="contact" class="contact">
+<div class="container reveal">
+
+    <div class="section-title">
+        <span class="en">CONTACT</span>
+        <h2>お問い合わせ</h2>
+    </div>
+
+    <p>
+        車検・整備、車両販売、カーリース、<br>
+        自動車保険、カッティング施工など、<br>
+        お気軽にお問い合わせください。
+    </p>
+
+    <div class="tel">
+        <a href="tel:0754314331">
+            075-431-4331
+        </a>
+    </div>
+
+    <div class="contact-hours">
+        <strong>営業時間</strong><br>
+        平日　9:00〜17:30<br>
+        土曜　9:00〜17:00
+
+        <br><br>
+
+        <strong>定休日</strong><br>
+        第2・第4土曜日、日曜日、祝日
+    </div>
+
+    <a class="btn btn-red" href="tel:0754314331">
+        電話でお問い合わせ
+    </a>
+
+</div>
+</section>
 
 </main>
 
-<a class="floating-tel" href="tel:0754314331">電話する</a>
+<!-- フッター -->
 
 <footer>
-  © 三興オート株式会社 All Rights Reserved.
+
+    <div class="footer-grid">
+
+        <div>
+            <h3>三興オート株式会社</h3>
+            <p>
+                SANKOH AUTO CO., LTD.<br>
+                〒602-0954<br>
+                京都市上京区一条通り油小路西入る西川端町558
+            </p>
+            <a href="tel:0754314331">TEL：075-431-4331</a>
+        </div>
+
+        <div>
+            <h3>SERVICE</h3>
+            <a href="#maintenance">車検・整備</a>
+            <a href="#sales">車両販売</a>
+            <a href="#lease">カーリース</a>
+            <a href="#insurance">自動車保険</a>
+            <a href="#cutting">カッティング施工</a>
+        </div>
+
+        <div>
+            <h3>INFORMATION</h3>
+            <a href="#about">会社概要</a>
+            <a href="#factory">工場紹介</a>
+            <a href="#news">お知らせ</a>
+            <a href="#faq">よくある質問</a>
+            <a href="#access">アクセス</a>
+            <a href="#contact">お問い合わせ</a>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 三興オート株式会社 All Rights Reserved.
+    </div>
+
 </footer>
+
+<a class="back-top" href="#top" aria-label="ページ上部へ">
+    ↑
+</a>
+
+<a class="mobile-contact" href="tel:0754314331">
+    TEL：075-431-4331
+</a>
+
+<script>
+function toggleMenu() {
+    const nav = document.getElementById("navigation");
+    const button = document.querySelector(".menu-button");
+    const open = nav.classList.toggle("open");
+    button.setAttribute("aria-expanded", String(open));
+}
+
+document.querySelectorAll("nav a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navigation").classList.remove("open");
+        document.querySelector(".menu-button")
+            .setAttribute("aria-expanded", "false");
+    });
+});
+
+if ("IntersectionObserver" in window) {
+    document.documentElement.classList.add("js");
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.05
+    });
+
+    document.querySelectorAll(".reveal").forEach(element => {
+        observer.observe(element);
+    });
+}
+</script>
 
 </body>
 </html>
